@@ -78,7 +78,7 @@ export default function PokemonDetails({ id }) {
       {loading && !data && <p role="status">Loading Pokémon details…</p>}
       {data && (
         <>
-          <dl className="facts space-y-2 rounded-lg border-2 border-gray-500 bg-slate-100 p-3">
+          <dl className="facts space-y-2 dark:bg-slate-900 rounded-lg border-2 border-gray-500 bg-slate-100 p-3">
             <div><dt className="font-bold">Height</dt><dd>{data.height / 10} m</dd></div>
             <div><dt className="font-bold">Weight</dt><dd>{data.weight / 10} kg</dd></div>
             <div><dt className="font-bold">Primary type</dt><dd>{data.primaryType}</dd></div>

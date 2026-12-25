@@ -55,11 +55,11 @@ export default function ComparePage() {
     <div className="mt-5 grid gap-4 sm:grid-cols-2">{data.map((p,i) =>
        <div key={p.id} className="rounded-xl bg-white p-4 text-center">
         <h2 className="text-xl font-bold">{p.name}</h2>
-        <img className="mx-auto h-40 w-40 object-contain" src={p.image} alt={p.name}/>
+        <img className="mx-auto h-40 w-40 object-contain" src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${p.id}.gif`} alt={p.name}/>
         <p className="capitalize">{p.type}</p><p>Total: {p.total}</p>
         <p className="mt-2 text-sm">Weak to: {profiles[i]?.filter(t => t.multiplier > 1).map(t => t.type).join(", ") || "Loading"}</p>
         </div>)}
         </div>
-    <div className="mt-5 rounded-xl bg-white p-4"><h2 className="mb-4 text-xl font-bold">Base stats</h2>{data[0].stats.map((stat,i) => { const a=stat.base_stat,b=data[1].stats[i].base_stat; return <div key={stat.stat.name} className="mb-3"><p className="mb-1 font-semibold">{labels[stat.stat.name]} · {a} vs {b}</p><div className="grid gap-1"><div className="h-3 rounded bg-slate-100"><div className={`h-3 rounded ${a>=b?"bg-green-600":"bg-red-400"}`} style={{width:`${Math.min(100,a/255*100)}%`}} /></div><div className="h-3 rounded bg-slate-100"><div className={`h-3 rounded ${b>=a?"bg-green-600":"bg-sky-400"}`} style={{width:`${Math.min(100,b/255*100)}%`}} /></div></div></div>;})}<p className="font-bold">Total: {data[0].total} vs {data[1].total}. {data[0].total === data[1].total ? "It's a tie." : `${data[0].total > data[1].total ? data[0].name : data[1].name} has the higher total.`}</p></div></>}
+    <div className="mt-5 rounded-xl bg-white p-4"><h2 className="mb-4 text-xl font-bold">Base stats</h2>{data[0].stats.map((stat,i) => { const a=stat.base_stat,b=data[1].stats[i].base_stat; return <div key={stat.stat.name} className="mb-3"><p className="mb-1 font-semibold">{labels[stat.stat.name]} · {a} vs {b}</p><div className="grid gap-1"><div className="h-3 dark:bg-slate-900 rounded bg-slate-100"><div className={`h-3 rounded ${a>=b?"bg-green-600":"bg-red-400"}`} style={{width:`${Math.min(100,a/255*100)}%`}} /></div><div className="h-3 dark:bg-slate-900 rounded bg-slate-100"><div className={`h-3 rounded ${b>=a?"bg-green-600":"bg-sky-400"}`} style={{width:`${Math.min(100,b/255*100)}%`}} /></div></div></div>;})}<p className="font-bold">Total: {data[0].total} vs {data[1].total}. {data[0].total === data[1].total ? "It's a tie." : `${data[0].total > data[1].total ? data[0].name : data[1].name} has the higher total.`}</p></div></>}
   </section></main>;
 }
