@@ -1,0 +1,2 @@
+import { Link } from "react-router";
+export default function NotFound() { return <main className="mx-auto max-w-3xl p-8"><div className="rounded-xl border-4 border-red-900 bg-red-50 p-8"><h1 className="text-3xl font-bold text-red-900">Page not found</h1><p className="my-4">That route doesn't exist in this Pokédex.</p><Link className="font-bold text-red-800 underline" to="/">Back to Field guide</Link></div></main>; }
