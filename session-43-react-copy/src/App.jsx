@@ -55,7 +55,10 @@ export default function App() {
     
 
     <div className="min-h-screen px-4 py-8">
-      <div className="mx-auto max-w-[1800px] bg-white rounded-2xl shadow-xl px-6 py-8">
+     
+<div class="mx-auto max-w-[1800px] bg-white dark:bg-slate-900 rounded-2xl shadow-xl px-6 py-8">
+  
+
         <Header />
 
         {/* new session 51 test */}

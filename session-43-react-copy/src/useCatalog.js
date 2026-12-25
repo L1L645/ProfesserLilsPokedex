@@ -7,6 +7,7 @@ export default function useCatalog() {
   const [notice, setNotice] = useState("");
   const [source, setSource] = useState("live");
   const [retry, setRetry] = useState(0);
+  
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -17,6 +18,7 @@ export default function useCatalog() {
       setLoading(false);
       return () => controller.abort();
     }
+
     getCatalog(allIds, controller.signal, setItems)
       .then(result => { if (!controller.signal.aborted) { setItems(result); setLoading(false); } })
       .catch(error => {
@@ -26,6 +28,7 @@ export default function useCatalog() {
         setNotice("Live Pokémon data is unavailable. Showing the classroom sample instead.");
         setLoading(false);
       });
+
     return () => controller.abort();
   }, [source, retry]);
   return { items, loading, notice, source, setSource, retry: () => { setSource("live"); setRetry(v => v + 1); } };

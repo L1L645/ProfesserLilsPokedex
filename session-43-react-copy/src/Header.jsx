@@ -38,12 +38,7 @@ function showRosterHelp() {
 </button>
 
 
-      <Link
-        to="/pokemon"
-        className="mt-5 inline-block rounded-lg bg-white px-5 py-2 font-bold text-red-600 hover:bg-red-100 transition"
-      >
-        Browse Pokemon
-      </Link>
+    
 
     </header>
   );

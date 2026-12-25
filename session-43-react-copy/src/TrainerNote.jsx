@@ -113,12 +113,12 @@ const [error, setError] = useState("");
       </label>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {notes.filter(note => noteFilter === "" || note.pokemonId === Number(noteFilter)).map(note => (
-          <li key={note.id} className="break-words rounded-2xl border-[3px] border-red-900 bg-red-50 p-4 shadow-[0_5px_0_#99001b]">
+          <li key={note.id} className="break-words dark:bg-slate-900 rounded-2xl border-[3px] border-red-900 bg-red-50 p-4 shadow-[0_5px_0_#99001b]">
             <p className="font-bold text-red-600">
               {pokemonList.find(pokemon => pokemon.id === note.pokemonId)?.name}
             </p>
             <h3 className="text-xl font-extrabold text-gray-800">{note.title}</h3>
-            <p className="mt-2 rounded-xl border-[3px] border-gray-600 bg-slate-300 p-3">{note.text}</p>
+            <p className="mt-2 dark:bg-slate-900 rounded-xl border-[3px] border-gray-600 bg-slate-300 p-3">{note.text}</p>
 
             {/* assignment stuff/ edit and delete notes */}
             <div className="mt-3 flex flex-wrap gap-2">

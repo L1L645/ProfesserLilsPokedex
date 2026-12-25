@@ -10,6 +10,8 @@ import ComparePage from "./ComparePage.jsx";
 import QuizPage from "./QuizPage.jsx";
 import { TeamProvider } from "./TeamContext.jsx";
 import Shell from "./Shell.jsx";
+
+
 const router = createBrowserRouter([
   { path: "/", element: <Shell />, children: [
     { index: true, element: <App /> },
@@ -20,6 +22,7 @@ const router = createBrowserRouter([
     { path: "compare", element: <ComparePage /> },
     { path: "quiz", element: <QuizPage /> },
     { path: "*", element: <NotFound /> }
+    // .{ path: "browse", element: <}
   ]}
 ]);
 export default function AppRouter() { return <TeamProvider><RouterProvider router={router} /></TeamProvider>; }
