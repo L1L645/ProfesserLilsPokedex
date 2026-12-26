@@ -30,7 +30,7 @@ export default function TeamPage() {
   const coverage = new Set(profiles.flatMap(profile => profile.filter(item => item.multiplier < 1).map(item => item.type)));
   
   return <main className="mx-auto max-w-5xl p-5"><section className="rounded-2xl border-4 border-red-900 bg-red-50 p-6">
-    <h1 className="text-3xl font-extrabold text-red-900">Team builder</h1>
+    <h1 className="text-3xl font-extrabold text-red-900">Team Overview</h1>
     <p className="mt-2">Team count: {team.teamIds.length} / 6</p>
     <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({length:6},(_,i) => <div key={i} className="rounded-xl border-2 border-red-800 bg-white p-4">
@@ -40,7 +40,7 @@ export default function TeamPage() {
           <button className="rounded bg-red-600 px-3 py-2 text-white" onClick={() => team.toggleMember(team.teamIds[i])}>Remove</button>
           <button className="rounded bg-sky-600 px-3 py-2 text-white" onClick={() => team.setCaptainId(team.teamIds[i])}>Captain</button>
           </div></> : <><p className="font-semibold">Empty slot {i+1}</p>
-          <Link className="mt-3 inline-block font-bold text-red-800 underline" to="/pokemon">Choose Pokémon</Link></>}
+          <Link className="mt-3 inline-block font-bold text-red-800 underline" to="/pokemon"></Link></>}
       </div>)}
     </div>
     {team.pendingId !== null && <div className="mt-4 rounded-lg bg-yellow-100 p-4">
@@ -49,7 +49,7 @@ export default function TeamPage() {
     <div className="mt-5 flex gap-3">
       <button className="rounded-lg bg-red-600 px-4 py-2 font-bold text-white disabled:opacity-50" disabled={!team.teamIds.length} onClick={() => setConfirm(true)}>Clear team
         </button>
-        <Link to="/pokemon" className="rounded-lg bg-sky-600 px-4 py-2 font-bold text-white">Pick Pokémon</Link>
+    
         </div>
     {confirm && <div role="alertdialog" aria-label="Confirm clear team" className="mt-4 rounded-xl border-2 border-red-900 bg-white p-4">
       <p>Remove every Pokémon from your team?</p>

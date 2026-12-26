@@ -2,7 +2,7 @@ import { Outlet, NavLink, useLocation } from "react-router";
 import { useEffect, useState } from "react";
 import { useTeamContext } from "./TeamContext.jsx";
 
-const links = [["/","PC Box"],["/team","Team builder"],["/pokemon","Browse Pokemon"],["/compare","Compare"],["/quiz","Quiz"],["/about","About"]];
+const links = [["/","PC Box"],["/team"," Team Overview"],["/pokemon","Browse Pokemon"],["/compare","Compare"],["/quiz","Quiz"],["/about","About"]];
 
 export default function Shell() {
   const { teamIds } = useTeamContext();
