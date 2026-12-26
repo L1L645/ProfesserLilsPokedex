@@ -715,3 +715,48 @@ header {
   margin-right: auto;
   width: 100%; 
 }
+
+/* roster hover */
+.roster-hover-card {
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.roster-hover-card:hover {
+  transform: translateY(-7px);
+  border-color: #ff1744;
+  box-shadow: 0 8px 0 #99001b, 0 14px 22px rgba(0, 0, 0, 0.18);
+  z-index: 1;
+}
+
+.roster-hover-card:focus-within {
+  border-color: #29a9f2;
+  outline: 3px solid #29a9f2;
+  outline-offset: 2px;
+}
+
+.roster-hover-card img {
+  transition: transform 0.25s ease;
+}
+
+.roster-hover-card:hover img,
+.roster-hover-card:focus-within img {
+  transform: scale(1.08);
+}
+
+.roster-hover-card a {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster-hover-card,
+  .roster-hover-card img {
+    transition: none;
+  }
+
+  .roster-hover-card:hover,
+  .roster-hover-card:hover img,
+  .roster-hover-card:focus-within img {
+    transform: none;
+  }
+}

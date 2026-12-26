@@ -95,7 +95,7 @@ export default function Roster() {
       {loading && items.length === 0 && <div role="status" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">{Array.from({length:12},(_,i) => <div key={i} className="h-40 animate-pulse rounded-xl bg-slate-200" />)}</div>}
       {!loading && filtered.length === 0 && <p className="mt-5 rounded-lg bg-white p-5">No Pokémon match your filters.</p>}
       <ul className={`mt-5 grid gap-4 ${view === "grid" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1"}`}>
-        {visible.map(p => <li key={p.id} className={`rounded-xl border-2 border-red-800 bg-white p-3 shadow-sm ${view === "list" ? "flex flex-wrap items-center gap-4" : "" }`}>
+        {visible.map(p => <li key={p.id} className={`roster-hover-card rounded-xl border-2 border-red-800 bg-white p-3 shadow-sm ${view === "list" ? "flex flex-wrap items-center gap-4" : "" }`}>
           <Link to={`/pokemon/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg focus-visible:outline-4 focus-visible:outline-sky-500">
             <img className="h-20 w-20 shrink-0 object-contain" src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${p.id}.gif`} alt={p.name} loading="lazy" />
             <span className="min-w-0"><strong className="block text-gray-900">No. {p.id} · {p.name}</strong>
