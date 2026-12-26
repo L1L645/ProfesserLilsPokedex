@@ -25,6 +25,27 @@ export default function PokemonPage() {
   const [retry, setRetry] = useState(0);
   const [spriteFallback, setSpriteFallback] = useState(false);
   const { teamIds, toggleMember } = useTeamContext();
+  
+   const typeColors = {
+  normal: "bg-gray-200 text-gray-800",
+  fire: "bg-red-100 text-red-800",
+  water: "bg-blue-100 text-blue-800",
+  electric: "bg-yellow-100 text-yellow-800",
+  grass: "bg-green-100 text-green-800",
+  ice: "bg-cyan-100 text-cyan-800",
+  fighting: "bg-orange-200 text-orange-900",
+  poison: "bg-fuchsia-200 text-fuchsia-900",
+  ground: "bg-amber-200 text-amber-900",
+  flying: "bg-sky-200 text-sky-900",
+  psychic: "bg-pink-200 text-pink-900",
+  bug: "bg-lime-200 text-lime-900",
+  rock: "bg-stone-200 text-stone-800",
+  ghost: "bg-purple-200 text-purple-900",
+  dragon: "bg-indigo-200 text-indigo-900",
+  dark: "bg-slate-700 text-white",
+  steel: "bg-zinc-300 text-zinc-900",
+  fairy: "bg-rose-200 text-rose-900",
+};
 
   useEffect(() => {
     const controller = new AbortController();
@@ -71,7 +92,7 @@ export default function PokemonPage() {
               </span>
               <strong>{s.base_stat}</strong>
               </div>
-              <div className="h-3 rounded bg-slate-200">
+              <div className="h-3 dark:bg-slate-900 rounded bg-slate-200">
                 <div className="h-3 rounded bg-red-600" style={{width:`${Math.min(100,s.base_stat/255*100)}%`}} />
                 </div>
                 </div>)}
@@ -84,7 +105,7 @@ export default function PokemonPage() {
           </section>
       <section className="mt-4 rounded-xl bg-white p-4">
         <h2 className="text-xl font-bold">Evolution chain</h2>
-        <div className="mt-3 flex flex-wrap gap-3">{evolutions.map(e=><Link key={e.id} to={`/pokemon/${e.id}`} className={`rounded-lg border-2 p-3 capitalize ${e.id===pokemon.id?"border-red-800 bg-red-100":"border-slate-300"}`}>{e.name}{e.requirement?.min_level?` · Lv ${e.requirement.min_level}`:""}{e.requirement?.item?` · ${e.requirement.item.name}`:""}</Link>)}
+        <div className="mt-3 flex flex-wrap gap-3">{evolutions.map(e=><Link key={e.id} to={`/pokemon/${e.id}`} className={`dark:bg-slate-900 rounded-lg border-2 p-3 capitalize ${e.id===pokemon.id?"border-red-800 bg-red-100":"border-slate-300"}`}>{e.name}{e.requirement?.min_level?` · Lv ${e.requirement.min_level}`:""}{e.requirement?.item?` · ${e.requirement.item.name}`:""}</Link>)}
         </div>
         </section>
       {species && <section className="mt-4 rounded-xl bg-white p-4"><h2 className="text-xl font-bold">Training facts</h2><p>Capture rate: {species.capture_rate}</p><p>Base happiness: {species.base_happiness ?? "Unknown"}</p><p>Growth rate: {species.growth_rate?.name}</p><p>Egg groups: {species.egg_groups.map(e=>e.name).join(", ")}</p></section>}

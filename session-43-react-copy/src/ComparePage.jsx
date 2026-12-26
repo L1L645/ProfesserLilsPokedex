@@ -44,7 +44,7 @@ export default function ComparePage() {
          </label>)}
          </div>
     <button 
-    className="mt-4 rounded-lg bg-red-600 px-4 py-2 font-bold text-white" onClick={() => setParams({a:right,b:left})}>Swap Pokémon
+    className="mt-4 rounded-lg dark:bg-red-800 bg-red-600 px-4 py-2 font-bold text-white" onClick={() => setParams({a:right,b:left})}>Swap Pokémon
     </button>
 
     {error && <p role="alert">{error}</p>}

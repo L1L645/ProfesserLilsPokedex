@@ -68,7 +68,7 @@ const typeColors = {
     <article
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`rounded-xl border-2 p-5 shadow-sm transition hover:shadow-xl ${selected ? "border-green-600 bg-green-50" : "border-red-200 bg-white hover:border-red-600"}`}
+      className={`dark:bg-slate-900 rounded-xl border-2 p-5 shadow-sm transition hover:shadow-xl ${selected ? "border-green-600 bg-green-50" : "border-red-200 bg-white hover:border-red-600"}`}
     >
       <div className="flex items-center justify-center rounded-lg bg-red-50 p-5">
         <img
@@ -82,7 +82,7 @@ const typeColors = {
       <p className="mt-4 text-sm font-semibold text-red-500">No. {pokemon.id}</p>
       <h3 className="text-xl font-extrabold text-gray-800">{pokemon.name}</h3>
 {isCaptain && <p className="font-bold text-amber-700">⭐ Captain</p>}
-      <span className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-bold ${typeColors[pokemon.type?.split(" / ")[0]] || "bg-gray-100 text-gray-800"}`}>
+      <span className={`mt-2  inline-block rounded-full px-3 py-1 text-xs font-bold ${typeColors[pokemon.type?.split(" / ")[0]] || "bg-gray-100 text-gray-800"}`}>
   {pokemon.type}
 </span>
 
@@ -91,7 +91,7 @@ const typeColors = {
   aria-pressed={selected}
   disabled={locked}
   onClick={() => onTeamToggle(pokemon.id)}
-  className="mt-4 w-full rounded-lg bg-red-500 px-4 py-2 font-bold text-white hover:bg-red-600"
+  className="mt-4 w-full  rounded-lg bg-red-500 px-4 py-2 font-bold text-white hover:bg-red-600"
 >
         {selected ? "Remove from team" : "Select for team"}
       </button>
@@ -107,7 +107,7 @@ const typeColors = {
         {showDetails ? "Hide details" : "Show details"}
       </button>
       {showDetails && (
-  <div className="pokemon-details-panel">
+  <div className="pokemon-details-panel" bg-white dark:bg-slate-900>
 
     <PokemonDetails
       key={pokemon.id}
@@ -117,9 +117,9 @@ const typeColors = {
     <p className="font-semibold">
       Training level: {level} / 5
     </p>
-          <p className="text-sm text-gray-600">{pokemon.description}</p>
-          <p className="font-semibold">Training level: {level} / 5</p>
-          <div className="flex flex-wrap gap-2">
+          <p className="text-sm text-gray-600 dark:text-white">{pokemon.description}</p>
+          <p className="font-semibold text-gray-600 dark:text-white">Training level: {level} / 5</p>
+          <div className="flex flex-wrap gap-2 ">
             <button type="button" disabled={level === 0}
               onClick={() => setLevel(previous => Math.max(0, previous - 1))}
               className="rounded-lg bg-red-500 px-3 py-2 font-semibold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-40">-1</button>
@@ -132,6 +132,7 @@ const typeColors = {
 
           </div>
         </div>
+        
       )}
     </article>
   );

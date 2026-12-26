@@ -71,7 +71,7 @@ const [error, setError] = useState("");
 //   this for submitting and form style
   return (
     <div className="space-y-6">
-      <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl border-4 border-red-900 bg-red-600 p-6 shadow-[0_6px_0_#800018] md:grid-cols-2">
+      <form onSubmit={handleSubmit} className="grid gap-4 dark:bg-red-900 rounded-2xl border-4 border-red-900 bg-red-600 p-6 shadow-[0_6px_0_#800018] md:grid-cols-2">
         <label className={label}>
           Pokémon
           <select name="pokemonId" className={field} value={draft.pokemonId} onChange={updateDraft}>

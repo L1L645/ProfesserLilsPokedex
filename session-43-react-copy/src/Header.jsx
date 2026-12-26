@@ -10,7 +10,7 @@ function showRosterHelp() {
 }
 // For the pokedex light
   return (
-    <header className="bg-red-600 rounded-xl p-8 shadow-lg text-white">
+    <header className="bg-red-600 dark:bg-red-900 rounded-xl p-8 shadow-lg text-white">
       {/* Pokedex Lights */}
 <div className="pokedex-lights" aria-hidden="true">
   <div className="pokedex-main-light"></div>
@@ -24,16 +24,16 @@ function showRosterHelp() {
 {/* header viseals */}
 
       <h1 className="text-4xl font-extrabold">
-        POKEDEX
+        PC Box
       </h1>
 
       <p className="mt-2 text-red-100">
       
       </p>
-      <button type="button" onClick={showTeamHelp}>
+      <button className="bg-white dark:bg-[#C5CDD0]" type="button" onClick={showTeamHelp}>
   Team help
 </button>
-<button type="button" onClick={showRosterHelp}>
+<button className="bg-white dark:bg-[#C5CDD0]" type="button" onClick={showRosterHelp}>
   Roster help
 </button>
 

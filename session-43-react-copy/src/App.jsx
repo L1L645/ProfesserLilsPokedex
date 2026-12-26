@@ -17,7 +17,7 @@ const pokemonList = roster;
 // add new types here, also change starters
 const pokemonTypes = ["Bug", "Electric", "Fire", "Flying", "Ghost", "Grass", "Normal", "Rock", "Water", "Dark", "Poison", "Dragon",];
 const starterIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 133];
-const fieldClass = "w-full rounded-md border border-red-300 bg-white px-3 py-2 text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700";
+const fieldClass = "w-full rounded-md border border-red-800 bg-white px-3 py-2 text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700";
 
 // search stuff
 export default function App() {
@@ -77,7 +77,7 @@ export default function App() {
           
           </Section>
 
-          <div className="grid gap-3 rounded-xl border border-red-200 bg-red-50 p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] sm:items-end">
+          <div className="grid gap-3 rounded-xl border border-red-800 bg-red-50 p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] sm:items-end">
             <label className="grid gap-1 text-sm font-medium text-gray-800">
               Search by name
               <input type="search" className={fieldClass} value={search}
@@ -111,7 +111,7 @@ export default function App() {
             Showing {matchingPokemon.length} of {pokemonList.length} Pokémon
           </p>
           {matchingPokemon.length === 0 ? (
-            <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+            <p className="rounded-xl border border-red-800 bg-red-50 p-4 text-red-700">
               No Pokémon match these filters.
             </p>
           ) : (
